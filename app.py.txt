@@ -1,0 +1,37 @@
+from flask import Flask, render_template, request, jsonify
+
+app = Flask(__name__)
+
+def analyze_bp(systolic, diastolic):
+    if systolic < 90 or diastolic < 60:
+        return "Low Blood Pressure", "Drink more water, increase salt intake, consult doctor if symptoms persist."
+    elif 90 <= systolic <= 120 and 60 <= diastolic <= 80:
+        return "Normal Blood Pressure", "Maintain healthy lifestyle, balanced diet, and regular exercise."
+    elif 121 <= systolic <= 139 or 81 <= diastolic <= 89:
+        return "Pre-Hypertension", "Reduce salt intake, exercise regularly, monitor BP weekly."
+    elif 140 <= systolic <= 159 or 90 <= diastolic <= 99:
+        return "Stage 1 Hypertension", "Consult doctor, reduce stress, avoid processed foods."
+    elif systolic >= 160 or diastolic >= 100:
+        return "Stage 2 Hypertension", "Seek medical attention immediately."
+    else:
+        return "Invalid Input", "Please enter valid numbers."
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/analyze", methods=["POST"])
+def analyze():
+    data = request.get_json()
+    systolic = int(data["systolic"])
+    diastolic = int(data["diastolic"])
+
+    category, advice = analyze_bp(systolic, diastolic)
+
+    return jsonify({
+        "category": category,
+        "advice": advice
+    })
+
+if __name__ == "__main__":
+    app.run(debug=True)

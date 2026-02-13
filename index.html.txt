@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Pressure Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Blood Pressure Health Analyzer</h1>
+
+        <input type="number" id="systolic" placeholder="Enter Systolic (e.g. 120)">
+        <input type="number" id="diastolic" placeholder="Enter Diastolic (e.g. 80)">
+
+        <button onclick="analyzeBP()">Analyze</button>
+
+        <div id="result"></div>
+    </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
